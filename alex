@@ -1,677 +1,326 @@
-# CHANGES IN bookdown VERSION 0.47
-
-
-# CHANGES IN bookdown VERSION 0.46
-
-- `publish_book()` will prompt to delete local bookdown.org records (only local configurations, not the book itself) if the book has been published to bookdown.org before. The bookdown.org server [will be sunset soon in early 2026](https://posit.co/blog/bookdown-org-sunset/). Now we recommend that you publish to connect.posit.cloud instead.
-
-- Removed tests for `xfun::with_ext()` that don't belong to this package.
-
-# CHANGES IN bookdown VERSION 0.45
-
-- `gitbook()` TOC now works again with Pandoc 3.2.1 and above (thanks, @privefl, #1503).
-
-# CHANGES IN bookdown VERSION 0.44
-
-- Figure numbering is now correctly working in HTML with Pandoc 3, when Markdown syntax is used to include images (thanks, @N0rbert, #1467).
-
-- Removed the CSS property `-webkit-touch-callout: none;` from `gitbook` (thanks, @AlbertLei, #1500).
-
-# CHANGES IN bookdown VERSION 0.43
-
-- Support `split_by` for section level higher than `2` (i.e., `##` sections) in `gitbook` (thanks, @katrinabrock #1490, @lcougnaud #1346 #1347).
-
-# CHANGES IN bookdown VERSION 0.42
-
-- New option in `gitbook`'s font settings menu to control line spacing (thanks, @hayden-MB, #1479).
-
-- New configuration setting `include_md` to control whether the input search includes `.md` source files in addition to `.Rmd` (thanks, @katrinabrock #1483, @kylelundstedt #956).
-
-# CHANGES IN bookdown VERSION 0.41
-
-- New `mathjax-config` option for `bs4_book` and `gitbook` to control MathJax config string (thanks, @bwu62, #1472). The option can be set either in the YAML metadata or as a variable in `pandoc_args`. Currently tested and supported settings:
-  - If empty, defaults to original `TeX-MML-AM_CHTML` which renders all equations in common HTML.
-  - If set to `TeX-AMS-MML_HTMLorMML` renders equations in HTML + CSS (which may look nicer for some equations).
-  - If set to `TeX-MML-AM_SVG` renders equations in SVG.
-
-- Fixed the bug that `render_book()` fails due to `file.rename()` being unable to rename files across different disk volumes (thanks, @Giqles @katrinabrock, #804).
-
-# CHANGES IN bookdown VERSION 0.40
-
-- Footnotes are not rendered correctly when `katex` is used to render LaTeX math expressions (thanks, @pbreheny, #1470).
-
-# CHANGES IN bookdown VERSION 0.39
-
-- Fixed a bug that `bs4_book()` errors on generating document description. The error occured when the beggining of the document is a very long sentence without spaces (> 197 characters), which typically happens in CJK languages (thanks, @atusy, #1463).
-
-# CHANGES IN bookdown VERSION 0.38
-
-- Fixed a bug that `gitbook()` may generate an empty search index on certain platforms (thanks, @UlvHare, #1454).
-
-# CHANGES IN bookdown VERSION 0.37
-
-- Custom config files passed to the `config_file` argument of `render_book()` are no longer temporarily renamed to `_bookdown.yml` (thanks, @debruine, #1307).
-
-- Do not move all `_files` directories temporarily to the `_bookdown_files` directory when calling `render_book()` (thanks, @steeleb, #1307).
-
-# CHANGES IN bookdown VERSION 0.36
-
-- Fix an issue with parsing resources from raw HTML code (thanks, @lennylin, https://community.rstudio.com/t/bookdown-image-with-a-weblink/172542)
-
-- R 4.3.x would error if multiple files are passed to `render_book()` without an `output_format` specified (thanks, @slodge-work, #1442).
-
-# CHANGES IN bookdown VERSION 0.35
-
-- Search configuration in `bs4_book()` will now return more results as [Field-Length Norm](https://www.fusejs.io/concepts/scoring-theory.html#field-length-norm) is now ignored. This means the length of the search fields do not matter anymore in the scoring. Previous configuration was ignoring some search results being considered with a too low score (thanks, @jtbayly, #1431).
-
-# CHANGES IN bookdown VERSION 0.34
-
-- Fix an issue with CSL using hanging indent style in `gitbook()` (thanks, @pablobernabeu, #1422).
-
-- Fix cross referencing of figures and tables in `epub_book()` format by correctly adding an anchor id at the caption level (thanks, @muschellij2, #766, @tstratopoulos, @jasonmosborne, #1399, @N0rbert, rstudio/bookdown-demo#42).
-
-- Adapt an `epub_book()` internal command-line argument passed to Pandoc for changes from version 3.0 and above (#1425).
-
-- Fix an issue with Pandoc 2.19 not rendering math by default in `epub3` format (#1417).
-
-# CHANGES IN bookdown VERSION 0.33
-
-- `extra_dependencies` in `gitbook()` is now correctly working (thanks, @ThierryO, #1408).
-
-# CHANGES IN bookdown VERSION 0.32
-
-- The defunct `kindlegen()` has been removed from this package.
-
-- Theorem and Proof environments are now supported again in HTML slide format `slidy_presentation2()` (thanks, @urx449, #1398).
-
-# CHANGES IN bookdown VERSION 0.31
-
-- This package requires R >= 3.5.0 now.
-
-# CHANGES IN bookdown VERSION 0.30
-
-- Support specific markdown content like list or code chunk inside Theorem and Proof special environments (#1371).
-
-- Fix regression about special usage of **bookdown** project not using `index.Rmd` as main file. It is recommended to use `index.Rmd` in all projects, but workflow has been improved for other cases (thanks, @otoomet, #1349).
-
-# CHANGES IN bookdown VERSION 0.29
-
-- The argument `code_folding` works for the `gitbook()` output format now (thanks, @atusy, #1368).
-
-- Setting `toc_depth` or `toc_float` in `bs4_book()` will now throw an error like `toc` to make it clear that TOC is not an opt-out choice and can't be customize (thanks, @karlmay88, #1377).
-
-# CHANGES IN bookdown VERSION 0.28
-
-- Fix fontawesome 4.7 CSS that is included with `gitbook()` format styling. Now new icons (like `fa-usb`) are correctly available as expected (thanks, @snipfoo, #1353).
-
-- Fix an issue with clipboard button in `gitbook()` (thanks, @chadyuu, #1358).
-
-# CHANGES IN bookdown VERSION 0.27
-
-- Fix `fence_theorems()` so that `output` is not ignored anymore. With previous version, when `output` was different than `NULL`, the result was written to `input`, ignoring `output` value. From now on, set `input` and `output` to the same file if you want to overwrite (thanks, @Scinawa, #1342). 
-
-- Tweak `bs4_book()` default CSS for better support of python chunk highlighting (thanks, @briandk, #1333).
-
-- Fix an issue with guessing output format when no `output_format` is provided in `render_book()` for files in a `rmd_subdir` folder (thanks, @shivam7898, #1331).
-
-- Fix the issue of the invisible `gitbook` toolbar on iPad (thanks, @mpereira-dev, #60).
-
-# CHANGES IN bookdown VERSION 0.26
-
-- Fix issues with TOC in `gitbook()` and Pandoc 2.18 (thanks, @avraam-inside, #1326, #1329).
-
-- Fix an issue with per-format `rmd_files` config when no `output_format` was provided in `render_book()` (thanks, @ellessenne, #1323).
-
-- Added support for theorem/proof environments back for Word/EPUB/ODT output (thanks, @N0rbert, #1313).
-
-- `kindlegen()` is defunct now.
-
-# CHANGES IN bookdown VERSION 0.25
-
-## NEW FEATURES
-
-- Set option `bookdown.theorem.enabled = FALSE` to opt-out **bookdown** special Theorem and Proof environment syntax. `options(bookdown.theorem.enabled = FALSE)` must be called before the function to render the book, e.g in a project's `.Rprofile`. This can be useful for advanced users who only want PDF output and needs to handle themselves the environment using LaTeX directly, or [Custom Blocks](https://bookdown.org/yihui/rmarkdown-cookbook/custom-blocks.html) syntax without **bookdown** interfering (thanks, @finkelshtein, #1285).
-
-- `bs4_book()` gains a `footnotes_inline` argument. Set to `FALSE` to opt-out the default behavior of moving footnotes inline to show on hover (thanks, @Pindar777, #1253).
-
-## BUG FIXES
-
-- Fix styling of bibliography for `bs4_book()` (thanks, @Selbosh, #1277).
-
-- Fix an issue with Pandoc 2.17 and internationalization of Proof-like environment (#1302).
-
-- Fix an issue with Pandoc 2.17 and cross referencing sections in non HTML format (thanks, @N0rbert, #1301).
-
-- Fix an issue with Pandoc 2.15 and footnote relocation in each chapter (#1275).
-
-- Fix an issue with `html_book()` and `toc.css` not working correctly with recent pandoc (thanks, @florisvdh, #1268).
-
-- Fix an issue with unneeded `header-attr.js` inserted by **rmarkdown** while **bookdown** already cleans attributes (thanks, @salim-b, #865).
-
-## MAJOR CHANGES
-
-- The `theorem` and `proof` **knitr** engines no longer use the `block2` **knitr** engine to create theorem/proof environments, but write out fenced `Div`s instead, which is [the new syntax](https://bookdown.org/yihui/bookdown/markdown-extensions-by-bookdown.html#theorems) for these environments. Note that this means these environments are no longer supported in EPUB output (they work only in HTML and PDF), but hopefully the support will be back in the future (thanks, @deleeuw, #1178).
-
-- The tag `<meta property="og:url">` has been removed from the default HTML template and the `gitbook` template (thanks, @jtbayly, #970).
-
-# CHANGES IN bookdown VERSION 0.24
-
-## MAJOR CHANGES
-
-- The default search engine for `gitbook` has been changed from `lunr` to `fuse`. If you want to switch back to `lunr`, you may set:
-
-  ```yaml
-  output:
-    bookdown::gitbook:
-      config:
-        search:
-          engine: lunr
-  ```
-
-## MINOR CHANGES
-
-- Reverted the fix for #1223 since it only affects a specific version of Pandoc (2.14.1). If this issue affects you, please see #1223 for workarounds.
-
-- `bs4_book()` now has the `template` argument like `gitbook()` (thanks, @shinneuro, #1247).
-
-## BUG FIXES
-
-- `extra_dependencies` in `gitbook()` will now be appended after Gitbook's dependencies so that it does not get overridden (thanks, @ThierryO, @linogaliana, #1101, #1248).
-
-- Fix an issue with Fenced Divs for Theorem & Proof environments in the Lua filter (thanks, @tchevri, #1233).
-
-- `gitbook(self_contained = TRUE)` was slow when the output contains base64-encoded images (thanks, @king2bob, #1236).
-
-- The search config `search: true` or `search: false` for `gitbook` throws a misleading error (thanks, @GegznaV, #1238).
-
-# CHANGES IN bookdown VERSION 0.23
-
-## NEW FEATURES
-
-- This version has included a new RStudio template project to start an HTML book in `bookdown::gitbook` or `bookdown::bs4_book`. Template projects can be created using the RStudio IDE menu "New Project", or using one of the two new functions, `create_gitbook()` or `create_bs4_book()`, to easily create the template that you want to start with from within the R console (#225, #1123, #1201).
-
-- Added an argument `global_numbering` to most output format functions in this package to control the figure/table numbering scheme (thanks, @elfunesto #948, @Kodiologist #1057). If `TRUE`, number figures and tables globally throughout a document (e.g., Figure 1, Figure 2, ...). If `FALSE`, number them sequentially within sections (e.g., Figure 1.1, Figure 1.2, ..., Figure 5.1, Figure 5.2, ...). Previously, this numbering scheme was hard-coded internally according to the `number_sections` argument (`global_numbering = !number_sections`). Now the two arguments have become independent, e.g., you can use `global_numbering = TRUE` with `number_sections = TRUE`.
-
-- For HTML book formats, a default `404.html` page will now be created if none exists already. This page can be customized by adding a `_404.md` or `_404.Rmd` file which will be rendered to HTML and inserted in the book. Most web serving platforms (e.g. Netlify, GH Pages, etc.) will use this file named `404.html` in the root as a custom error page. Otherwise, like browsers do, a default 404 page is shown. For context, a 404 error indicates that the file can’t be found, and it happens when a browser can’t find a requested web page. This could happen with your online book if you shared a link to a section but change the name of this section leading to a change in url (#1035).
-
-- The `bookdown::gitbook` output format now supports an alternative search engine, namely `fuse.js`, which has several advantages over `lunr.js`, the previous search engine for `gitbook`. Using `fuse.js` will fix a number of long-standing issues such as #734, #735, and #792. To enable `fuse.js`, set the search engine to be `fuse` in `gitbook`'s config in YAML, e.g.,
-
-  ```yaml
-  output:
-    bookdown::gitbook:
-      config:
-        search:
-          engine: fuse
-  ```
-
-  Depending on user feedback, we may set `fuse` to be the default search engine in a future version of **bookdown**. We will appreciate your testing and feedback!
-
-- `bs4_book(splib_bib = TRUE)` can now be specified to have the same effect as in `gitbook()`. References will be shown at the end of each chapter and not only at the end of the book. This is useful with `bs4_book()` when a citation style not supporting footnotes is used because in that case, references are not shown inline in popups (thanks, @shirdekel, #1185).
-
-- In `bs4_book()`, improvement regarding copy button:
-  * It has now a light icon instead of a text with white background (#1192). 
-  * It will no more show on output block code when knitr's option is `collapse = FALSE` (#1197).
-  * It will now be placed correctly on the right side of the code block, with a light color which gets darker on hover so that it is less obtrusive when overlapping text in block with long lines  (#1204). If you want to customize part of the UI to change this default behavior, you can do it using a custom css with `bs4_book()`.
-
-- In `bs4_book()`, copy button has now a light icon instead of a text with white background (#1192). 
-
-- `bs4_book()` has now some `<meta>` tags that allows sharing a published book on social media. `cover-image`, `url`, `title` and `description` set in YAML will be used in `index.html` and then modified to be adapted per HTML page (#1034). 
-
-- `repo` specification in `bs4_book()` can now be done in a more flexible way: base url, branch name, subdir and icon can be specify. See `?bookdown::bs4_book()` for details (thanks, @maelle, #1036).
-
-- `epub_version` argument in `epub_book()` can now be set to `epub2` to create EPUB book of version 2. This follows an old change for default behavior in Pandoc 2.0 where the alias `epub` defaults to `epub3` and no more `epub2` (thanks, @jtbayly, #1150).
-
-- [Theorem and Proof environment](https://bookdown.org/yihui/bookdown/markdown-extensions-by-bookdown.html#theorems) can now be used with `beamer_presentation2()` using fenced Div syntax like this
-  ````markdown
-  ::: {.theorem #label name="My Theorem"}
-  Content
-  :::
-  ````
-
-  However, as _beamer_ defines its own LaTeX theorem environments, **bookdown** won't add any definition in preamble as it is doing with `pdf_book()`. This means user will have to define the ones supported by **bookdown** and not yet defined by _beamer_. Special environment from _beamer_ (like `fact`) needs to be used with usual [Custom Blocks syntax](https://bookdown.org/yihui/rmarkdown-cookbook/custom-blocks.html). See related issues for examples in their discussions thread (thanks, @XiangyunHuang, #1143, #1145).
-
-  This change comes with several small improvements in `custom-enviromnent.lua` for `latex` and `beamer` format, including a new option `bookdown.theorem.preamble` to opt-out **bookdown** addition of theorems and proofs definitions in LaTeX preamble. Set it to `FALSE` if you have conflict with some specific format for example (like #1001).
-
-## MINOR CHANGES
-
-- Updated the jQuery library to v3.x, which is now imported from the R package **jquerylib** (thanks, @mterente #693, @cooknl #882).
-
-## BUG FIXES
-
-- Removed the requirement for `.html` filenames to be alphanumeric, which fixes a common error "Automatically generated filenames contain duplicated ones: -" (thanks, @psychelzh #605, @AzureRabbit #902, @carloslederman #1000, Ritsu Kitagawa https://stackoverflow.com/q/60014350/559676, Shrek Tan).
-
-- Fix an issue with `bookdown_site()` where the comment in `site:` line key was not supported (thanks, @LDSamson, #1194).
-
-- Figure reference links now point correctly to the top of figures (thanks, @GuillaumeBiessy, #1155).
-
-- When the `site` field is quoted in `index.Rmd`'s YAML data (i.e., `site: "bookdown::bookdown_site"`), **bookdown** fails to identify the root directory of the book (thanks, @dchiu911, #1160).
-
-- The figure/table labels are no longer duplicated in Word output generated from Pandoc 2.14.1 (thanks, @dewittpe, #1223).
-
-- When a book has multiple authors, the CSS styles for each author were inlined in the `<p>` tags, and hence are hard to override. Now the class `multi-author` is applied to each individual author's `<p>` tag, and the CSS rules are defined on this class instead (thanks, @robjhyndman, #1170).
-
-- Style change in `bs4_book()` where code block inside callout blocks will have their background fill the whole width of the bordered block (#1175).
-
-- In `bs4_book()`, math in footnotes is now rendered (@mine-cetinkaya-rundel, #1026)
-
-- Fix an issue with `bs4_book()` where text written using [Line Block](https://bookdown.org/yihui/rmarkdown-cookbook/indent-text.html) was not found in search (thanks, @dmklotz, #1141).
-
-# CHANGES IN bookdown VERSION 0.22
-
-## NEW FEATURES
-
-- New `bs4_book()` theme - see `?bs4_book` for details about this new format (thanks, @hadley, #996).
-
-- `render_book()` can now take a directory as input, i.e `render_book("book_dir")`, to render in this directory by using the `index.Rmd` file if it exists. The default is now to look for `input.Rmd` is the current working directory. Previously, filename must have been provided (`render_book()` is now equivalent to `render_book("index.Rmd")`) (#990).
-
-- `hypothesis` environment is now supported among [Theorems and Proof](https://bookdown.org/yihui/bookdown/markdown-extensions-by-bookdown.html#theorems) (thanks, @shirdekel, #1102).
-
-- In `_bookdown.yaml`, `label` fields `fig`, `tab` and `eq` can now take a function as `ui` fields `chapter_name` and `appendix`. This function takes the reference number as only argument and must return a character to be used as full label. The default is a string prepended before the reference number. This new feature gives more flexibility to change the default for other language, e.g append the label name after the number. See updated doc about [Internationalization](https://bookdown.org/yihui/bookdown/internationalization.html)(thanks, Tamás Ferenc, #1114)
-
-- Using the 'Knit' button now also works with a Rmd file in a sub-directory of the book project (when `rmd_subdir` is used in `_bookdown.yml`) (#1122)
-
-- WhatsApp sharing feature has been added for `gitbook()` using `sharing` key  in `config`. This enables sharing the bookdown URL in WhatsApp on Mobile and on Desktop (thanks, @prdm0, #1125).
-
-## BUG FIXES
-
-- Adapt CSS in `gitbook()` and `html_book()` for correct displaying of `<details><summary>` content (thanks, @maelle, #971)
-
-- When `split_bib = TRUE`, references in footnotes are now also correctly relocated in the chapter (thanks, @jimhshen, #952)
-
-- In `pdf_book()`, `toc_bib = TRUE` now works with _natbib_ and _biblatex_ as `citation_package` (thanks, @qifei9, @umarcor, #450).
-
-- CSS dependencies like `url('truetype/Spectral-ExtraLight.ttf')` (with single quotes) are now correctly identified and moved (thanks, @RLesur, #991).
-
-- `fenced_theorems()` now correctly transforms implicit label in chunk header to a fenced divs id. (thanks, @enixam, #982)
-
-- References are now correctly relocated with Pandoc 2.11 when `split_bib = TRUE` in `gitbook()`. New citation processing in Pandoc 2.11 will also add new classes to the divs, and these are preserved when relocating. This allows for references styling using CSS (#981).
-
-- The new syntax for theorem and proof environments introduced in **bookdown** requires Pandoc >= 2.3 instead of 2.0 (thanks, @markhymers, #979 #980).
-
-- `serve_book()` will refresh correctly now when using subdirectories with `rmd_subdir` (thanks, @shenfei, #834).
-
-- Added the same CSS as in default Pandoc's template for when a CSL is used (#1045).   
-
-- Properly support multiple authors in the `gitbook()` output format (thanks, @adamvi, #1095).
-
-- No more warnings are thrown when passing several input files to `render_book(preview = TRUE)` (#1091).
-
-- Correctly remove reference IDs of tables (e.g `(#tab:lab)`) generated by custom function (like `gt::gt()`) (#1099).
-
-- In sepia or night mode, the background color during sidebar transition is now correct and no more white (#1100).
-
-- Fix an issue in `bs4_book()` with encoding on system non-UTF8 by default (#1027).
-
-## MINOR CHANGES
-
-- `anchor_sections = TRUE` becomes the default for `bookdown::gitbook()`.
-
-# CHANGES IN bookdown VERSION 0.21
-
-## NEW FEATURES
-
-- Add the `number_sections` argument to `markdown_document2()` and its family. This allows to have now figure references numbered by chapters in these formats, like `word_document2()` or `odt_document2()` for example. This argument default to `TRUE` like `html_document2()` and  `pdf_document2()`. Set it to `number_sections = FALSE` to get the same output as previous version without numbered chapters (thanks, @atusy, #756). 
-
-- Provided an alternative way to create theorem and proof environments using Pandoc's fenced Divs. Previously, **bookdown** supports theorems and proofs in special code chunks like ```` ```{theorem}````. Now you can use the new syntax ```::: {.theorem}```. You may use the helper function `bookdown::fence_theorems()` to convert the former syntax to the latter. The main benefit of using fenced Divs is that you can write arbitrary content in a theorem environment (here "theorem" includes other environments such as lemma, corollary, and definition, etc.), such as R code chunks and inline R code, which was not possible previously. Note that this feature is only supported for LaTeX and HTML output formats at the moment. To learn more about the fenced Divs in general, you may read this section in _R Markdown Cookbook_: https://bookdown.org/yihui/rmarkdown-cookbook/custom-blocks.html (thanks, @tchevri #924, @cderv #940).
-
-## BUG FIXES
-
-- Correctly encode the document title when creating the Twitter sharing link from a bookdown chapter (thanks, @maelle, #934).
-
-- Make sure `search_index.json` contains valid characters for the JSON format (thanks, @wlandau, #913).
-
-## MAJOR CHANGES
-
-- The `--file-scope` behavior introduced in bookdown v0.20 is now disabled by default. This is due to broken TOC links for duplicate section names (e.g., "Exercises"; see #909) that have automatically generated identifiers.
-
-- The `clean_envir` argument of `bookdown::render_book()` has been deprecated and will be removed in the future (thanks, @jenslaufer, #932).
-
-- The function `kindlegen()` has been deprecated, since Amazon no longer provides KindleGen. Please consider using `bookdown::calibre()` instead if you want `.mobi` output (#973).
-
-## MINOR CHANGES
-
-- Updated documentation for `render_book()` to make it clearer how options are set for the `output_format` parameter (thanks, @jonathan-g, #958 #930).
-
-# CHANGES IN bookdown VERSION 0.20
-
-## NEW FEATURES
-
-- If `delete_merged_file` is set to `false` in `_bookdown.yml`, the merged (Rmd or md) file will not be deleted after the book is rendered (thanks, ilse pit, https://stackoverflow.com/q/61973608/559676).
-
-- Numeric footnotes duplicated across chapters are now automatically renumbered. This is done by passing the `--file-scope` argument to pandoc (and having it operate on split out individual chapters of the target .md file rather than a combined file). This behavior can be toggled off by setting `options(bookdown.render.file_scope = FALSE)`.
-
-## BUG FIXES
-
-- Fixed a JS issue in `gitbook` when it is used with jQuery 3.x (thanks, @afkegel, #895).
-
-## MINOR CHANGES
-
-- Removed the `encoding` argument from `bookdown::render_book()`. This argument has always been ignored in **bookdown**.
-
-# CHANGES IN bookdown VERSION 0.19
-
-## BUG FIXES
-
-- Multiline footnotes are now correctly rendered in HTML output (thanks, @jtbayly,  @cderv, #876).
-
-- Text references do not work for `theorem` environments (thanks, @ssp3nc3r, rstudio/tufte#75).
-
-- When both `rmd_subdir` and `rmd_files` are provided in the config file `_bookdown.yml`, only the files specified in `rmd_files` are now selected in addition to files under `rmd_subdir`. In the previous version, all files under the root directory are selected (thanks, @Gnossos #885, @cderv #886).
-
-- When `rmd_subdir` is provided in `_bookdown.yml`, the subdirectories were always alphabetically ordered instead of following the order of elements in `rmd_subdir` (thanks, @Rothdyt, #736).
-
-## MAJOR CHANGES
-
-- Files with a leading `_` in their names are always ignored, even if they are specified in `rmd_files` in `_bookdown.yml`. Such files under subdirectories are also always ignored (#886).
-
-# CHANGES IN bookdown VERSION 0.18
-
-## NEW FEATURES
-
-- Added an output format `context_document2`, based on the newly developed `rmarkdown::context_document` (see rstudio/rmarkdown#1713, rstudio/rmarkdown#1715, and rstudio/rmarkdown#1725; thanks @jooyoungseo, @atusy, and @RLesur).
-
-## BUG FIXES
-
-- `render_book()` works correctly with `output_dir = "."` now (thanks, @julianre, @cderv, #857).
-
-- Cross-referencing works correctly now with `gitbook` when using `split_by: section` or `split_by: section+number` (thanks, @ThierryO, @cderv, #787).
-
-- When using the Knit-and-Merge approach to compile a book (`new_session: true` in `_bookdown.yml`) and the fields `before_chapter_script` and/or `after_chapter_script` are configured in `_bookdown.yml`, the original Rmd files are no longer touched (thanks, @clauswilke #405 and @bob-carpenter https://stackoverflow.com/q/50554196/559676), and the scripts specified in `before/after_chapter_script` are no longer inserted into the Rmd files (they are read and evaluated separately), so the line numbers will be correct in case of **knitr** errors (thanks, @arencambre, #852).
-
-# CHANGES IN bookdown VERSION 0.17
-
-## NEW FEATURES
-
-- Added an output format `github_document2`, which is a wrapper function based on `markdown_document2` using `rmarkdown::github_document` as the base format (thanks, @jooyoungseo, #831).
-
-## BUG FIXES
-
-- Fixed cross-reference issues with Pandoc 2.9+. Note that Pandoc 2.8 is not supported since it had a fairly short lifespan, but Pandoc below v2.8 or above v2.9 is still supported (thanks, @N0rbert @RLesur, #832; @jooyoungseo #845).
-
-- For output formats like `pdf_book`, unused arguments passed to `base_format` will be discarded (thanks, @jooyoungseo, #790).
-
-- For the sake of backward-compatibility, prevent the commands `\frontmatter`, `\mainmatter`, and `\backmatter` from being automatically added to the LaTeX output when the Pandoc version is higher than 2.7, because **bookdown** users may have added these commands by themselves (thanks, @remlapmot, rstudio/rmarkdown#1721).
-
-- Fixed the issues yihui/bookdown-chinese#29 and yihui/bookdown-chinese#30. Such issues can occur on Windows when there are multibyte characters in the section headers, and users will run into the error "Error in file.exists(f): file name conversion problem - name too long?" (thanks, @kongdd @JiaxiangBU @gaospecial and other users who reported the same issue such as https://twitter.com/matsuchiy/status/1186653559405727744 and https://d.cosx.org/d/420961).
-
-## MINOR CHANGES
-
-- The default value of `base_format` in the `markdown_document2` format is `rmarkdown::md_document` now. Previously the default value is missing.
-
-# CHANGES IN bookdown VERSION 0.16
-
-## NEW FEATURES
-
-- You can also add a "view" button on the GitBook toolbar, similar to the "edit" and "history" buttons, which shows the page's `.Rmd` source file on GitHub. Unlike "edit", "view" does not require the reader to login to GitHub and fork the repo (thanks, @jtr13, #806).
-
-- For `gitbook` output, the font setting button can be removed via `fontsettings: false` in the `config` option. Similarly, the info button can be removed by `info: false` in `config` (thanks, @mnazarov, #788).
-
-- It is possible to customize the prefixes of appendix titles in `gitbook` output now (the default is still `A`, `B`, `C`, ..., and now you can change them to something like `Appendix A`, `Appendix B`, ...); see the documentation at https://bookdown.org/yihui/bookdown/internationalization.html (thanks, @WerthPADOH, #783).
-
-- Added `html_fragment2`, `html_notebook2`, `html_vignette2`, `ioslides_presentation2`, `slidy_presentation2`, and `beamer_presentation2` for cross-referencing capabilities on top of **rmarkdown** output formats (thanks, @jooyoungseo, #789 #823).
-
-## BUG FIXES
-
-- For the `gitbook` output format, disabling the `sharing` menu or buttons works again (thanks, @lwjohnst86, #812).
-
-- For the `gitbook` output format, toc collapsed by section now works with accents in chapter titles (thanks, @glimmerphoenix, @cderv, #819) 
-
-- For output formats `word_document2`, `powerpoint_presentation2`, and `odt_document2`, `$$` is no longer added to equation environments when they are inside fenced code blocks (thanks, @N0rbert, #814).
-
-# CHANGES IN bookdown VERSION 0.15
-
-## BUG FIXES
-
-- Sharing to Facebook and Twitter is possible again. Google+ sharing has been disabled (with a warning) as this service no longer exists (thanks, @cderv, #802).
-
-- When using Pandoc 2.7.3 or later, footnotes are now placed again at the end of each chapter (#798, #801, thanks @cderv).
-
-- gitbook toolbar is not missing any more when rendering books with Pandoc 2.x and using `self_contained = TRUE` (thanks, @Pindar777, @RLesur, @cderv, #739).
-
-# CHANGES IN bookdown VERSION 0.14
-
-## NEW FEATURES
-
-- Added `rtf_document2` (thanks, @jooyoungseo, #768).
-
-- Added copy to clipboard buttons to code blocks in the `gitbook` output format (thanks, @behrman #775, @RLesur #776).
-
-## BUG FIXES
-
-- Images specified in `toc: before:` of the `gitbook` format are not copied to the output directory (thanks, @dcossyleon, #763).
-
-# CHANGES IN bookdown VERSION 0.13
-
-## NEW FEATURES
-
-- Added `odt_document2` and `powerpoint_presentation2` (thanks, @atusy, #742).
-
-- Added `markdown_document2` which enables to use cross references in an arbitrary format specified in `base_format` argument (e.g., `markdown_document2(base_format = prettydoc::html_pretty)`) (thanks, @atusy, #742).
-
-# CHANGES IN bookdown VERSION 0.12
-
-## MINOR CHANGES
-
-- Reverted #706 and removed the `clean_highlight_tags` argument in `html_document2()`; **bookdown** will no longer clean up the HTML tags of the syntax-highlighted code blocks.
-
-## BUG FIXES
-
-- The `gitbook` format failed to work with Pandoc 2.7.3 (thanks, @varemo @jwbowers @serine @RLesur, #733).
-
-# CHANGES IN bookdown VERSION 0.11
-
-## BUG FIXES
-
-- The fix for https://stackoverflow.com/q/56061122/559676 in the previous version was incorrect, causing `rmd_files` to fail when it is a character vector of Rmd filenames (thanks, Joyce Robbins and Hadley Wickham, https://stackoverflow.com/q/56118663/559676).
-
-# CHANGES IN bookdown VERSION 0.10
-
-## NEW FEATURES
-
-- Added an argument `clean_highlight_tags` to `html_document2()` (thanks, @atusy, #706).
-
-- For HTML output formats such as `gitbook`, the abstract title (if the abstract is provided) can be customized via the field `abstract-title` in the YAML frontmatter (thanks, @XiangyunHuang, #715).
-
-## BUG FIXES
-
-- Split reference sections in `gitbook` ignored the sorting definition of the citation style (thanks @GegznaV #661, @crsh #674).
-
-- For the `gitbook` output format, the content doesn't get the focus when the page is loaded, which makes it fail to respond to keystrokes such as PageUp/PageDown/Up/Down (thanks, @darshanbaral #691, @aronatkins #699).
-
-- For the `gitbook` output format, when searching for keywords in code blocks, the automatic scroll to keywords doesn't work (thanks, @colearendt, #700).
-
-- The search keyword no longer persists across page loads for different books in the `gitbook` format (thanks, @aronatkins, #695).
-
-- The keybindings `Up` and `Down` (or `Enter`) in the search input of the `gitbook` output format work across all pages now; previously they only work on the current page (thanks, @dsblank, #657).
-
-- When performing searching, the `gitbook` sidebar will only display relevant TOC items that actually take users to the HTML pages containing the search keyword. Previously, some TOC items do not really take users to the search destination but an anchor on a page instead, which can be confusing (thanks, @aronatkins, #696).
-
-- Hyphenated words will be correctly highlighted in the search results now if spaces are used in the search keyword instead of dashes, e.g., you can search for `hand-off` using the keyword `hand off` (thanks, @aronatkins, #701).
-
-- When `rmd_files` is configured in `_bookdown.yml`, `render_book()` will fail if the output format is not HTML or LaTeX (thanks, Ladislas Nalborczyk, https://stackoverflow.com/q/56061122/559676).
-
-- The colon after figure/table numbers is missing in Word and EPUB output (thanks, @upton9265, #618).
-
-- Multiple labels on the same line are allowed for Word output (thanks, @mdlincoln @h-k-kan @brooksambrose, #538).
-
-## MINOR CHANGES
-
-- Added alt/hover text to icons on the `gitbook` toolbar (thanks, @aronatkins, #698).
-
-- Added an Information button to the `gitbook` toolbar to show the keybindings that are otherwise difficult for users to discover without reading the **bookdown** book (thanks, @aronatkins, #697).
-
-- Added information about the keybindings Enter/Up/Down to the placeholder text and tooltip of the search input in `gitbook` output (thanks, @pyltime, #660).
-
-# CHANGES IN bookdown VERSION 0.9
-
-## BUG FIXES
-
-- The tags for OpenGraph titles in HTML output were not properly closed.
-
-# CHANGES IN bookdown VERSION 0.8
-
-## NEW FEATURES
-
-- Added Conjecture to the list of theorem environments.
-
-- In addition to `rmd_subdir: true`, which searches all subdirectories, you can now provide a list of subdirectories to be recursively searched (#242).
-
-- Added an argument `template` to `gitbook()` and `epub_book()` (thanks, @ThierryO, #570).
-
-- Added an argument `table_css` to `gitbook()` to allow customized css for tables. (thanks, @haozhu233, #642)
-
-- You can also add a "history" button on the Gitbook toolbar, which is similar to the "edit" button, but shows the GIT history of a source file instead (thanks, @maelle #638, @noamross, #639).
-
-- Added a `quiet` argument to `serve_book()`, so that users can suppress stdout with `bookdown::serve_book(quiet = TRUE)` (thanks, @hammer, #633).
-
-- For HTML output, the title of the current chapter or section will be added to the page title (in the `<title>` tag). This will give readers more information when reading the results from search engines or Twitter cards. Previously, all pages would have identical titles (thanks, @benwhalley and @batpigandme, #544).
-
-## BUG FIXES
-
-- HTML output formats such as `gitbook` and `html_document2` won't work when only unnumbered parts (i.e., `# (PART\*)`) are used (thanks, @tjmahr, #575).
-
-- Previously the `rmd_files` parameter in `_bookdown.yml` would override `rmd_subdir`, but now both parameters can be used simultaneously (thanks, @ellisvalentiner, #600).
-
-- Resources with URL encoded special characters are now correctly copied to the output directory (thanks, @AshesITR, #622).
-
-- `serve_book()` can now be used without error when rstudioapi is installed but RStudio is not being used (thanks, @jimhester, #637).
-
-- Text references via `(ref:label)` for `bookdown::pdf_document()` doesn't always work (thanks, @brendanf, #616).
-
-# CHANGES IN bookdown VERSION 0.7
-
-## MAJOR CHANGES
-
-- The label prefix for Example blocks must be `exm:` (`ex:` is no longer supported).
-
-## MINOR CHANGES
-
-- Added a new dependency **tinytex** to build PDF, and **xfun** for some utility functions.
-
-- Added the ability to share documents on LinkedIn with the `gitbook` output format (thanks, @WeeBeasties, #523, https://stackoverflow.com/q/48494097/559676).
-
-# CHANGES IN bookdown VERSION 0.6
-
-## NEW FEATURES
-
-- Added an argument `config_file` to `render_book()` so that one can specify a custom config file; the default config file is still `_bookdown.yml` (thanks, @stephlocke, #465).
-
-- Added a global option `bookdown.preview.cutoff` (defaults to 30) for the preview mode `render_book(preview = TRUE)`: when the number of lines of a chapter is smaller or equal to this number, the full chapter is included in the preview; otherwise, only the section titles are extracted from the chapter for preview.
-
-## BUG FIXES
-
-- Various compatibility issues with Pandoc 2.0 (thanks, @maxheld83 #479, @jerrythomas #481, @Hantabaru #483, @dataopt #504, and #478).
-
-- `split_by = 'section'` does not work completely correctly for the HTML output formats like `gitbook` (thanks, @dataopt, #502).
-
-# CHANGES IN bookdown VERSION 0.5
-
-## NEW FEATURES
-
-- Added support for two more environments: Exercises and Solutions (thanks, @dshuman1, #423).
-
-- If the Rmd file merged from all chapters exists and you are sure it can be safely deleted, you can set an option `delete_merged_file` to `true` in `_bookdown.yml` (thanks, @dmenne, #442).
-
-## BUG FIXES
-
-- The book cannot be properly rendered when the option `book_filename` in `_bookdown.yml` contains a dot (thanks, @pinusm, #410).
-
-- Proof and Remark blocks do not work well for EPUB output (thanks, @mamaciasq, #443).
-
-- When `split_by = 'section'` for the `gitbook` output format, navigation buttons are missing on the page before the appendix (thanks, @dataopt, #409).
-
-## MINOR CHANGES
-
-- The label prefix for Example blocks was changed from `ex:` to `exm:`.
-
-# CHANGES IN bookdown VERSION 0.4
-
-## NEW FEATURES
-
-- Added special syntax for unnumbered part headers: `# (PART\*)`. Numbered parts should be written after `# (PART)` as before (thanks, @brooksambrose, https://stackoverflow.com/q/43688902/559676).
-
-- The `gitbook` output format also supports `abstract` in YAML now (thanks, @maxheld83, #311).
-
-- For the `gitbook` output format, the `downloads` option in `config` supports `rmd` now (e.g. `download: ["pdf", "epub", "rmd"]`) if the edit link has been specified and is a link to Github (thanks, @coatless, #330).
-
-- You can set the global R option `bookdown.post.latex` via `options()` to be a function to post-process the LaTeX output of the `pdf_book` format; see `?bookdown::pdf_book` for details (thanks, @nicksolomon, #373).
-
-## BUG FIXES
-
-- The HTML output file is not moved to the output directory when `split_by = 'none'` in `bookdown::gitbook` or `bookdown::html_book` (https://stackoverflow.com/q/40976073/559676).
-
-- The YAML option `includes: before_body` works correctly for `gitbook` output now (thanks, @benmarwick, #267).
-
-- Theorem environments are not defined for LaTeX output unless a `theorem` block is present (thanks, @JeffreyRacine, #291).
-
-- For `remark` and `proof` blocks, the chunk option `name` did not work correctly for non-LaTeX output (thanks, @ugroempi, #347).
-
-- Some text references do not work for HTML and Word output (thanks, @ugroempi, #363).
-
-- The option `chapter_name` in `_bookdown.yml` does not work when it is specified as a function (thanks, @tzerk, 0c05c3828be).
-
-- External assets such as fonts/css files should never be wiped when rendering a book to HTML (thanks, @nicholaelaw, #398).
-
-## MINOR CHANGES
-
-- The `daemon` argument was removed from `serve_book()`, but you can still pass it to `servr::httw()` via the `...` argument.
-
-- Added a small space (padding) to the right of section numbers in `gitbook` output, so that the section numbers are better separated from the titles (thanks, @aronatkins, #367).
-
-# CHANGES IN bookdown VERSION 0.3
-
-## NEW FEATURES
-
-- Added a Github button in the group of sharing buttons on the toolbar. By default, this button is not displayed. You have to set `github: yes` under `sharing` in the `gitbook` configurations (https://bookdown.org/yihui/bookdown/html.html) and specify your Github repo using the top-level option `github-repo` in the YAML metadata of `index.Rmd`, e.g. `github-repo: rstudio/bookdown`.
-
-- The appendix heading will be preserved in `bookdown::html_document2` output, e.g. if you have `# (APPENDIX) Appendix {-}` in your document, you will see the heading `Appendix` in the output. Previously it was removed.
-
-- Parts in HTML output are also be numbered using roman numerals like LaTeX/PDF output.
-
-## BUG FIXES
-
-- Wrong part titles were inserted to the table of contents of PDF output (thanks, @florisvdh, #243).
-
-- Cross-references for appendices in `html_document2` output did not work (thanks, @florisvdh, #245).
-
-- Part titles were not correctly processed when they were longer than 20 characters in PDF output (thanks, @florisvdh, #246).
-
-# CHANGES IN bookdown VERSION 0.2
-
-## NEW FEATURES
-
-- Added arguments `toc_unnumberred`, `toc_appendix`, `toc_bib`, and `quote_footer` to `pdf_book()`.
-
-- Added support for cross-referencing equations in multi-page HTML output and EPUB; see https://bookdown.org/yihui/bookdown/ for the syntax (thanks, @deleeuw, #85).
-
-- Rmd files can live in subdirectories if you use the Merge-and-Knit approach (the default), and they will be found if the configuration option `rmd_subdir` is true in `_bookdown.yml` (thanks, @leobuchignani, #205).
-
-## MAJOR CHANGES
-
-- The `force_knit` argument of `render_book()` was removed (to avoid confusion when switching output formats).
-
-## MINOR CHANGES
-
-- The merged R Markdown file will not be deleted if rendering failed so you can debug with this file (https://stackoverflow.com/q/38883222/559676).
-
-- The configurations `edit: text` and `chapter_name` have been moved from the top-level options to the sub-options of `language: ui` in `_bookdown.yml`. See https://bookdown.org/yihui/bookdown/internationalization.html
-
-## BUG FIXES
-
-- Figures are not correctly numbered in Word output using the `bookdown::word_document2()` format (thanks, @byzheng, #158).
-
-- For the "Knit and Merge" approach (`new_session: yes` in `_bookdown.yml`), certain parts like figures may not show up when switching from one output format to another (e.g. from HTML to LaTeX).
-
-- The `rmd_files` option in `_bookdown.yml` does not work when it is a list of `html` and `latex` options (thanks, @ismayc, #177).
-
-- Math expressions does not appear in the table of contents when the output format is `gitbook` (thanks, @philomonk, #204).
-
-- Footnotes of multiple paragraphs are not displayed on the current page (thanks, @axitdn, #234).
-
-- The output format `pdf_document2()` also works with articles now when an R Markdown document contains bookdown-specific headers, such as parts or appendix headers (https://stackoverflow.com/q/40529798/559676).
-
-# CHANGES IN bookdown VERSION 0.1
-
-## NEW FEATURES
-
-- Initial CRAN release.
+### 2026-03-02
+
+#### C++
+
+#### Ruby
+1. [Freika/dawarich (0s/0f)](https://github.com/Freika/dawarich) : Your favorite self-hostable alternative to Google Timeline (Google Location History)
+2. [rails/rails (0s/0f)](https://github.com/rails/rails) : Ruby on Rails
+3. [jekyll/jekyll (0s/0f)](https://github.com/jekyll/jekyll) : 🌐 Jekyll is a blog-aware static site generator in Ruby
+4. [basecamp/fizzy (0s/0f)](https://github.com/basecamp/fizzy) : Kanban as it should be. Not as it has been.
+5. [github/choosealicense.com (0s/0f)](https://github.com/github/choosealicense.com) : A site to provide non-judgmental guidance on choosing a license for your open source project
+6. [ruby/ruby (0s/0f)](https://github.com/ruby/ruby) : The Ruby Programming Language
+7. [spree/spree (0s/0f)](https://github.com/spree/spree) : Spree is an API-first, open-source eCommerce platform for fast growing businesses and enterprises. Spree supports complex commerce scenarios natively — from B2B wholesale to multi-vendor marketplace to global multi-region or multi-tenant distributor platforms. Use each model independently or combine them as your business evolves.
+8. [basecamp/once-campfire (0s/0f)](https://github.com/basecamp/once-campfire) : 
+9. [mastodon/mastodon (0s/0f)](https://github.com/mastodon/mastodon) : Your self-hosted, globally interconnected microblogging community
+10. [rubysec/ruby-advisory-db (0s/0f)](https://github.com/rubysec/ruby-advisory-db) : A database of vulnerable Ruby Gems
+11. [thoughtbot/factory_bot (0s/0f)](https://github.com/thoughtbot/factory_bot) : A library for setting up Ruby objects as test data.
+12. [omniauth/omniauth (0s/0f)](https://github.com/omniauth/omniauth) : OmniAuth is a flexible authentication system utilizing Rack middleware.
+13. [github/india (0s/0f)](https://github.com/github/india) : GitHub resources and information for the developer community in India
+14. [kaminari/kaminari (0s/0f)](https://github.com/kaminari/kaminari) : ⚡ A Scope & Engine based, clean, powerful, customizable and sophisticated paginator for Ruby webapps
+15. [opf/openproject (0s/0f)](https://github.com/opf/openproject) : OpenProject is the leading open source project management software.
+16. [ankane/chartkick (0s/0f)](https://github.com/ankane/chartkick) : Create beautiful JavaScript charts with one line of Ruby
+17. [ruby/rubygems (0s/0f)](https://github.com/ruby/rubygems) : Library packaging and distribution for Ruby.
+
+#### Rust
+1. [ruvnet/wifi-densepose (0s/0f)](https://github.com/ruvnet/wifi-densepose) : WiFi DensePose turns commodity WiFi signals into real-time human pose estimation, vital sign monitoring, and presence detection — all without a single pixel of video.
+2. [longbridge/gpui-component (0s/0f)](https://github.com/longbridge/gpui-component) : Rust GUI components for building fantastic cross-platform desktop application by using GPUI.
+3. [lbjlaq/Antigravity-Manager (0s/0f)](https://github.com/lbjlaq/Antigravity-Manager) : Professional Antigravity Account Manager & Switcher. One-click seamless account switching for Antigravity Tools. Built with Tauri v2 + React (Rust).专业的 Antigravity 账号管理与切换工具。为 Antigravity 提供一键无缝账号切换功能。
+4. [git-ai-project/git-ai (0s/0f)](https://github.com/git-ai-project/git-ai) : A Git extension for tracking the AI-generated code in your repos
+5. [agrinman/tunnelto (0s/0f)](https://github.com/agrinman/tunnelto) : Expose your local web server to the internet with a public URL.
+6. [DioxusLabs/dioxus (0s/0f)](https://github.com/DioxusLabs/dioxus) : Fullstack app framework for web, desktop, and mobile.
+7. [Polymarket/rs-clob-client (0s/0f)](https://github.com/Polymarket/rs-clob-client) : Polymarket Rust CLOB Client
+8. [gfx-rs/wgpu (0s/0f)](https://github.com/gfx-rs/wgpu) : A cross-platform, safe, pure-Rust graphics API.
+9. [GraphiteEditor/Graphite (0s/0f)](https://github.com/GraphiteEditor/Graphite) : Open source comprehensive 2D content creation tool suite for graphic design, digital art, and interactive real-time motion graphics — featuring node-based procedural editing
+10. [cloudflare/quiche (0s/0f)](https://github.com/cloudflare/quiche) : 🥧 Savoury implementation of the QUIC transport protocol and HTTP/3
+11. [prefix-dev/pixi (0s/0f)](https://github.com/prefix-dev/pixi) : Package management made easy
+12. [slint-ui/slint (0s/0f)](https://github.com/slint-ui/slint) : Slint is an open-source declarative GUI toolkit to build native user interfaces for Rust, C++, JavaScript, or Python apps.
+13. [j178/prek (0s/0f)](https://github.com/j178/prek) : ⚡ Better `pre-commit`, re-engineered in Rust
+14. [servo/servo (0s/0f)](https://github.com/servo/servo) : Servo aims to empower developers with a lightweight, high-performance alternative for embedding web technologies in applications.
+15. [pydantic/monty (0s/0f)](https://github.com/pydantic/monty) : A minimal, secure Python interpreter written in Rust for use by AI
+16. [tree-sitter/tree-sitter (0s/0f)](https://github.com/tree-sitter/tree-sitter) : An incremental parsing system for programming tools
+
+#### Go
+1. [xpzouying/xiaohongshu-mcp (0s/0f)](https://github.com/xpzouying/xiaohongshu-mcp) : MCP for xiaohongshu.com
+2. [Wei-Shaw/sub2api (0s/0f)](https://github.com/Wei-Shaw/sub2api) : Sub2API-CRS2 一站式开源中转服务，让 Claude、Openai 、Gemini、Antigravity订阅统一接入，支持拼车共享，更高效分摊成本，原生工具无缝使用。
+3. [SagerNet/sing-box (0s/0f)](https://github.com/SagerNet/sing-box) : The universal proxy platform
+4. [alibaba/higress (0s/0f)](https://github.com/alibaba/higress) : 🤖 AI Gateway | AI Native API Gateway
+5. [gin-gonic/gin (0s/0f)](https://github.com/gin-gonic/gin) : Gin is a high-performance HTTP web framework written in Go. It provides a Martini-like API but with significantly better performance—up to 40 times faster—thanks to httprouter. Gin is designed for building REST APIs, web applications, and microservices.
+6. [fatedier/frp (0s/0f)](https://github.com/fatedier/frp) : A fast reverse proxy to help you expose a local server behind a NAT or firewall to the internet.
+7. [Tencent/WeKnora (0s/0f)](https://github.com/Tencent/WeKnora) : LLM-powered framework for deep document understanding, semantic retrieval, and context-aware answers using RAG paradigm.
+8. [ViRb3/wgcf (0s/0f)](https://github.com/ViRb3/wgcf) : 🚤 Cross-platform, unofficial CLI for Cloudflare Warp
+9. [putyy/res-downloader (0s/0f)](https://github.com/putyy/res-downloader) : 视频号、小程序、抖音、快手、小红书、直播流、m3u8、酷狗、QQ音乐等常见网络资源下载!
+10. [modelcontextprotocol/go-sdk (0s/0f)](https://github.com/modelcontextprotocol/go-sdk) : The official Go SDK for Model Context Protocol servers and clients. Maintained in collaboration with Google.
+11. [1Panel-dev/1Panel (0s/0f)](https://github.com/1Panel-dev/1Panel) : 🔥 Take full control of your VPS with 1Panel. Deploy OpenClaw in one click.
+12. [cloudwego/eino (0s/0f)](https://github.com/cloudwego/eino) : The ultimate LLM/AI application development framework in Go.
+13. [steveyegge/beads (0s/0f)](https://github.com/steveyegge/beads) : Beads - A memory upgrade for your coding agent
+14. [go-kratos/kratos (0s/0f)](https://github.com/go-kratos/kratos) : Your ultimate Go microservices framework for the cloud-native era.
+15. [go-task/task (0s/0f)](https://github.com/go-task/task) : A fast, cross-platform build tool inspired by Make, designed for modern workflows.
+16. [fish2018/pansou (0s/0f)](https://github.com/fish2018/pansou) : PanSou是一款高性能的网盘资源搜索API服务，支持TG频道和插件搜索。系统设计以性能和可扩展性为核心，支持多频道多插件并发搜索、结果智能排序和网盘类型分类。docker集成前后端，一键启动，开箱即用。 https://so.252035.xyz/
+
+#### C
+1. [taosdata/TDengine (0s/0f)](https://github.com/taosdata/TDengine) : High-performance, scalable time-series database designed for Industrial IoT (IIoT) scenarios
+2. [coturn/coturn (0s/0f)](https://github.com/coturn/coturn) : coturn TURN server project
+3. [tukaani-project/xz (0s/0f)](https://github.com/tukaani-project/xz) : XZ Utils
+4. [moonshine-ai/moonshine (0s/0f)](https://github.com/moonshine-ai/moonshine) : Fast and accurate automatic speech recognition (ASR) for edge devices
+5. [libsdl-org/SDL (0s/0f)](https://github.com/libsdl-org/SDL) : Simple DirectMedia Layer
+6. [heiher/hev-socks5-tunnel (0s/0f)](https://github.com/heiher/hev-socks5-tunnel) : A lightweight, fast and reliable tun2socks
+7. [libuv/libuv (0s/0f)](https://github.com/libuv/libuv) : Cross-platform asynchronous I/O
+8. [microsoft/WSL2-Linux-Kernel (0s/0f)](https://github.com/microsoft/WSL2-Linux-Kernel) : The source for the Linux kernel used in Windows Subsystem for Linux 2 (WSL2)
+9. [git/git (0s/0f)](https://github.com/git/git) : Git Source Code Mirror - This is a publish-only repository but pull requests can be turned into patches to the mailing list via GitGitGadget (https://gitgitgadget.github.io/). Please follow Documentation/SubmittingPatches procedure for any of your improvements.
+10. [raysan5/raylib (0s/0f)](https://github.com/raysan5/raylib) : A simple and easy-to-use library to enjoy videogames programming
+11. [mgba-emu/mgba (0s/0f)](https://github.com/mgba-emu/mgba) : mGBA Game Boy Advance Emulator
+12. [qmk/qmk_firmware (0s/0f)](https://github.com/qmk/qmk_firmware) : Open-source keyboard firmware for Atmel AVR and Arm USB families
+13. [betaflight/betaflight (0s/0f)](https://github.com/betaflight/betaflight) : Open Source Flight Controller Firmware
+14. [ventoy/Ventoy (0s/0f)](https://github.com/ventoy/Ventoy) : A new bootable USB solution.
+15. [openssl/openssl (0s/0f)](https://github.com/openssl/openssl) : TLS/SSL and crypto library
+16. [nothings/stb (0s/0f)](https://github.com/nothings/stb) : stb single-file public domain libraries for C/C++
+17. [dayanch96/YTMusicUltimate (0s/0f)](https://github.com/dayanch96/YTMusicUltimate) : The best tweak for YouTube Music iOS.
+18. [coolsnowwolf/lede (0s/0f)](https://github.com/coolsnowwolf/lede) : Lean's LEDE source
+19. [Unidata/netcdf-c (0s/0f)](https://github.com/Unidata/netcdf-c) : Official GitHub repository for netCDF-C libraries and utilities.
+
+#### Python
+1. [microsoft/markitdown (0s/0f)](https://github.com/microsoft/markitdown) : Python tool for converting files and office documents to Markdown.
+2. [bytedance/deer-flow (0s/0f)](https://github.com/bytedance/deer-flow) : An open-source SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skills and subagents, it handles different levels of tasks that could take minutes to hours.
+3. [alibaba/OpenSandbox (0s/0f)](https://github.com/alibaba/OpenSandbox) : OpenSandbox is a general-purpose sandbox platform for AI applications, offering multi-language SDKs, unified sandbox APIs, and Docker/Kubernetes runtimes for scenarios like Coding Agents, GUI Agents, Agent Evaluation, AI Code Execution, and RL Training.
+4. [Shubhamsaboo/awesome-llm-apps (0s/0f)](https://github.com/Shubhamsaboo/awesome-llm-apps) : Collection of awesome LLM apps with AI Agents and RAG using OpenAI, Anthropic, Gemini and opensource models.
+5. [K-Dense-AI/claude-scientific-skills (0s/0f)](https://github.com/K-Dense-AI/claude-scientific-skills) : A set of ready to use Agent Skills for research, science, engineering, analysis, finance and writing.
+6. [X-PLUG/MobileAgent (0s/0f)](https://github.com/X-PLUG/MobileAgent) : Mobile-Agent: The Powerful GUI Agent Family
+7. [datawhalechina/hello-agents (0s/0f)](https://github.com/datawhalechina/hello-agents) : 📚 《从零开始构建智能体》——从零开始的智能体原理与实践教程
+8. [NevaMind-AI/memU (0s/0f)](https://github.com/NevaMind-AI/memU) : Memory for 24/7 proactive agents like openclaw (moltbot, clawdbot).
+9. [666ghj/BettaFish (0s/0f)](https://github.com/666ghj/BettaFish) : 微舆：人人可用的多Agent舆情分析助手，打破信息茧房，还原舆情原貌，预测未来走向，辅助决策！从0实现，不依赖任何框架。
+10. [crewAIInc/crewAI (0s/0f)](https://github.com/crewAIInc/crewAI) : Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.
+11. [anthropics/claude-quickstarts (0s/0f)](https://github.com/anthropics/claude-quickstarts) : A collection of projects designed to help developers quickly get started with building deployable applications using the Claude API
+12. [jamwithai/production-agentic-rag-course (0s/0f)](https://github.com/jamwithai/production-agentic-rag-course) : 
+13. [GetStream/Vision-Agents (0s/0f)](https://github.com/GetStream/Vision-Agents) : Open Vision Agents by Stream. Build Vision Agents quickly with any model or video provider. Uses Stream's edge network for ultra-low latency.
+14. [anthropics/skills (0s/0f)](https://github.com/anthropics/skills) : Public repository for Agent Skills
+15. [wshobson/agents (0s/0f)](https://github.com/wshobson/agents) : Intelligent automation and multi-agent orchestration for Claude Code
+16. [EbookFoundation/free-programming-books (0s/0f)](https://github.com/EbookFoundation/free-programming-books) : 📚 Freely available programming books
+17. [comet-ml/opik (0s/0f)](https://github.com/comet-ml/opik) : Debug, evaluate, and monitor your LLM applications, RAG systems, and agentic workflows with comprehensive tracing, automated evaluations, and production-ready dashboards.
+18. [Comfy-Org/ComfyUI (0s/0f)](https://github.com/Comfy-Org/ComfyUI) : The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface.
+
+#### Java
+1. [alibaba/spring-ai-alibaba (0s/0f)](https://github.com/alibaba/spring-ai-alibaba) : Agentic AI Framework for Java Developers
+2. [apache/skywalking (0s/0f)](https://github.com/apache/skywalking) : APM, Application Performance Monitoring System
+3. [apache/doris (0s/0f)](https://github.com/apache/doris) : Apache Doris is an easy-to-use, high performance and unified analytics database.
+4. [YunaiV/ruoyi-vue-pro (0s/0f)](https://github.com/YunaiV/ruoyi-vue-pro) : 🔥 官方推荐 🔥 RuoYi-Vue 全新 Pro 版本，优化重构所有功能。基于 Spring Boot + MyBatis Plus + Vue & Element 实现的后台管理系统 + 微信小程序，支持 RBAC 动态权限、数据权限、SaaS 多租户、Flowable 工作流、三方登录、支付、短信、商城、CRM、ERP、AI 大模型、IoT 物联网等功能。你的 ⭐️ Star ⭐️，是作者生发的动力！
+5. [jenkinsci/jenkins (0s/0f)](https://github.com/jenkinsci/jenkins) : Jenkins automation server
+6. [alibaba/nacos (0s/0f)](https://github.com/alibaba/nacos) : an easy-to-use dynamic service discovery, configuration and service management platform for building AI cloud native applications.
+7. [LawnchairLauncher/lawnchair (0s/0f)](https://github.com/LawnchairLauncher/lawnchair) : No clever tagline needed.
+8. [apache/seatunnel (0s/0f)](https://github.com/apache/seatunnel) : SeaTunnel is a multimodal, high-performance, distributed, massive data integration tool.
+9. [PaperMC/Paper (0s/0f)](https://github.com/PaperMC/Paper) : The most widely used, high performance Minecraft server that aims to fix gameplay and mechanics inconsistencies
+10. [termux/termux-app (0s/0f)](https://github.com/termux/termux-app) : Termux - a terminal emulator application for Android OS extendible by variety of packages.
+11. [apache/iotdb (0s/0f)](https://github.com/apache/iotdb) : Apache IoTDB
+12. [jeecgboot/JeecgBoot (0s/0f)](https://github.com/jeecgboot/JeecgBoot) : 【AI低代码平台】AI low-code platform empowers enterprises to quickly develop low-code solutions and build AI applications. 助力企业快速实现低代码开发和构建AI应用！ AI应用平台涵盖：AI应用、AI模型、AI聊天助手、知识库、AI流程编排、MCP和插件，聊天式业务操作等。 强大代码生成器：实现前后端一键生成，无需手写代码! 显著提升效率节省成本，又不失灵活~
+13. [microg/GmsCore (0s/0f)](https://github.com/microg/GmsCore) : Free implementation of Play Services
+14. [openjdk/jdk (0s/0f)](https://github.com/openjdk/jdk) : JDK main-line development https://openjdk.org/projects/jdk
+15. [apache/pulsar (0s/0f)](https://github.com/apache/pulsar) : Apache Pulsar - distributed pub-sub messaging system
+16. [JetBrains/intellij-community (0s/0f)](https://github.com/JetBrains/intellij-community) : IntelliJ IDEA & IntelliJ Platform
+17. [alibaba/arthas (0s/0f)](https://github.com/alibaba/arthas) : Alibaba Java Diagnostic Tool Arthas/Alibaba Java诊断利器Arthas
+18. [apache/shardingsphere (0s/0f)](https://github.com/apache/shardingsphere) : Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
+19. [Anuken/Mindustry (0s/0f)](https://github.com/Anuken/Mindustry) : The automation tower defense RTS
+
+#### Shell
+1. [basecamp/omarchy (0s/0f)](https://github.com/basecamp/omarchy) : Beautiful, Modern & Opinionated Linux
+2. [obra/superpowers (0s/0f)](https://github.com/obra/superpowers) : An agentic skills framework & software development methodology that works.
+3. [anthropics/claude-code (0s/0f)](https://github.com/anthropics/claude-code) : Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.
+4. [nelvko/clash-for-linux-install (0s/0f)](https://github.com/nelvko/clash-for-linux-install) : 😼 优雅地使用基于 clash/mihomo 的代理环境
+5. [WhatsApp/proxy (0s/0f)](https://github.com/WhatsApp/proxy) : This repository contains the WhatsApp proxy implementation for users to host their own proxy infrastructure to connect to WhatsApp for chat (VoIP is not currently supported)
+6. [armbian/build (0s/0f)](https://github.com/armbian/build) : The official build framework for the Armbian Linux distribution. This repository contains the complete toolchain and scripts required to compile custom OS images from source, including kernel configuration, U-Boot handling, and board-specific tweaks for various ARM and ARM64 single-board computers.
+7. [VoltAgent/awesome-claude-code-subagents (0s/0f)](https://github.com/VoltAgent/awesome-claude-code-subagents) : A collection of 100+ specialized Claude Code subagents covering a wide range of development use cases
+8. [wnlen/clash-for-linux (0s/0f)](https://github.com/wnlen/clash-for-linux) : 🐧 在 Linux 上提供一套完整的 Clash / Mihomo（Clash Meta） 代理与管理面板
+9. [bioconda/bioconda-recipes (0s/0f)](https://github.com/bioconda/bioconda-recipes) : Conda recipes for the bioconda channel.
+10. [Gentleman-Programming/Gentleman.Dots (0s/0f)](https://github.com/Gentleman-Programming/Gentleman.Dots) : My personal configuration for LazyVim !
+11. [glittercowboy/taches-cc-resources (0s/0f)](https://github.com/glittercowboy/taches-cc-resources) : A collection of my favorite custom Claude Code resources to make life easier.
+12. [HyDE-Project/HyDE (0s/0f)](https://github.com/HyDE-Project/HyDE) : HyDE, your Development Environment 🖥️💻
+13. [bats-core/bats-core (0s/0f)](https://github.com/bats-core/bats-core) : Bash Automated Testing System
+
+#### Makefile
+1. [open-telemetry/opentelemetry-proto (0s/0f)](https://github.com/open-telemetry/opentelemetry-proto) : OpenTelemetry protocol (OTLP) specification and Protobuf definitions
+2. [uber-go/guide (0s/0f)](https://github.com/uber-go/guide) : The Uber Go Style Guide.
+3. [open-telemetry/opentelemetry-specification (0s/0f)](https://github.com/open-telemetry/opentelemetry-specification) : Specifications for OpenTelemetry
+4. [Anonym-tsk/nfqws-keenetic (0s/0f)](https://github.com/Anonym-tsk/nfqws-keenetic) : 
+5. [container-storage-interface/spec (0s/0f)](https://github.com/container-storage-interface/spec) : Container Storage Interface (CSI) Specification.
+6. [pulumi/pulumi-random (0s/0f)](https://github.com/pulumi/pulumi-random) : A Pulumi provider that safely enables randomness for resources
+7. [veggiemonk/awesome-docker (0s/0f)](https://github.com/veggiemonk/awesome-docker) : 🐳 A curated list of Docker resources and projects
+8. [openwrt/telephony (0s/0f)](https://github.com/openwrt/telephony) : The telephony packages feed
+9. [ROCKNIX/distribution (0s/0f)](https://github.com/ROCKNIX/distribution) : 
+10. [duckdb/extension-ci-tools (0s/0f)](https://github.com/duckdb/extension-ci-tools) : Repository containing reusable workflows / actions for building DuckDB extensions
+11. [sigstore/protobuf-specs (0s/0f)](https://github.com/sigstore/protobuf-specs) : Sigstore's Protocol Buffer specifications
+12. [HaveAGitGat/Tdarr (0s/0f)](https://github.com/HaveAGitGat/Tdarr) : Tdarr - Distributed transcode automation using FFmpeg/HandBrake + Audio/Video library analytics + video health checking (Windows, macOS, Linux & Docker)
+13. [WerWolv/Tesla-Menu (0s/0f)](https://github.com/WerWolv/Tesla-Menu) : The Nintendo Switch overlay menu
+14. [freebsd/freebsd-ports (0s/0f)](https://github.com/freebsd/freebsd-ports) : FreeBSD ports tree (read-only mirror)
+15. [Xilinx/Vitis_Accel_Examples (0s/0f)](https://github.com/Xilinx/Vitis_Accel_Examples) : Vitis_Accel_Examples
+
+#### Swift
+1. [DebugSwift/DebugSwift (0s/0f)](https://github.com/DebugSwift/DebugSwift) : A toolkit to make debugging iOS applications easier 🚀
+2. [nguyenphutrong/quotio (0s/0f)](https://github.com/nguyenphutrong/quotio) : Stop juggling AI accounts. Quotio is a beautiful native macOS menu bar app that unifies your Claude, Gemini, OpenAI, Qwen, and Antigravity subscriptions – with real-time quota tracking and smart auto-failover for AI coding tools like Claude Code, OpenCode, and Droid.
+3. [exelban/stats (0s/0f)](https://github.com/exelban/stats) : macOS system monitor in your menu bar
+4. [steipete/CodexBar (0s/0f)](https://github.com/steipete/CodexBar) : Show usage stats for OpenAI Codex and Claude Code, without having to login.
+5. [productdevbook/port-killer (0s/0f)](https://github.com/productdevbook/port-killer) : A powerful cross-platform port management tool for developers. Monitor ports, manage Kubernetes port forwards, integrate Cloudflare Tunnels, and kill processes with one click.
+6. [ml-explore/mlx-swift-examples (0s/0f)](https://github.com/ml-explore/mlx-swift-examples) : Examples using MLX Swift
+7. [automazeio/vibeproxy (0s/0f)](https://github.com/automazeio/vibeproxy) : Native macOS menu bar app to use your Claude Code & ChatGPT subscriptions with AI coding tools - no API keys needed
+8. [argmaxinc/WhisperKit (0s/0f)](https://github.com/argmaxinc/WhisperKit) : On-device Speech Recognition for Apple Silicon
+9. [tuist/tuist (0s/0f)](https://github.com/tuist/tuist) : A virtual platform team for mobile devs who ship
+10. [sunnyyoung/WeChatTweak (0s/0f)](https://github.com/sunnyyoung/WeChatTweak) : A command-line tool for tweaking WeChat - 首款微信 macOS 客户端撤回拦截与多开 🔨
+11. [rive-app/rive-ios (0s/0f)](https://github.com/rive-app/rive-ios) : iOS runtime for Rive
+12. [TheBoredTeam/boring.notch (0s/0f)](https://github.com/TheBoredTeam/boring.notch) : TheBoringNotch: Not so boring notch That Rocks 🎸🎶
+13. [RoversX/LaunchNext (0s/0f)](https://github.com/RoversX/LaunchNext) : Bring your Launchpad back in MacOS26+ ,highly customizable, powerful, free.
+14. [github/CopilotForXcode (0s/0f)](https://github.com/github/CopilotForXcode) : AI coding assistant for Xcode
+15. [apple/swift-openapi-generator (0s/0f)](https://github.com/apple/swift-openapi-generator) : Generate Swift client and server code from an OpenAPI document.
+16. [onevcat/Kingfisher (0s/0f)](https://github.com/onevcat/Kingfisher) : A lightweight, pure-Swift library for downloading and caching images from the web.
+17. [signalapp/Signal-iOS (0s/0f)](https://github.com/signalapp/Signal-iOS) : A private messenger for iOS.
+
+#### Objective-C
+1. [gnachman/iTerm2 (0s/0f)](https://github.com/gnachman/iTerm2) : iTerm2 is a terminal emulator for Mac OS X that does amazing things.
+2. [geode-sdk/ios-launcher (0s/0f)](https://github.com/geode-sdk/ios-launcher) : Manages installing and launching Geometry Dash for iOS
+3. [sparkle-project/Sparkle (0s/0f)](https://github.com/sparkle-project/Sparkle) : A software update framework for macOS
+4. [PojavLauncherTeam/PojavLauncher_iOS (0s/0f)](https://github.com/PojavLauncherTeam/PojavLauncher_iOS) : A Minecraft: Java Edition Launcher for Android and iOS based on Boardwalk. Succeeded by https://github.com/AngelAuraMC/Amethyst-iOS
+5. [opa334/TrollStore (0s/0f)](https://github.com/opa334/TrollStore) : Jailed iOS app that can install IPAs permanently with arbitary entitlements and root helpers because it trolls Apple
+6. [braintree/braintree-ios-drop-in (0s/0f)](https://github.com/braintree/braintree-ios-drop-in) : Braintree Drop-in for iOS
+7. [ReactiveCocoa/ReactiveObjC (0s/0f)](https://github.com/ReactiveCocoa/ReactiveObjC) : The 2.x ReactiveCocoa Objective-C API: Streams of values over time
+8. [specta/expecta (0s/0f)](https://github.com/specta/expecta) : A Matcher Framework for Objective-C/Cocoa
+9. [FLEXTool/FLEX (0s/0f)](https://github.com/FLEXTool/FLEX) : An in-app debugging and exploration tool for iOS
+10. [samhenrigold/LidAngleSensor (0s/0f)](https://github.com/samhenrigold/LidAngleSensor) : tfw when you when your lid when uhh angle your lid sensor
+11. [intercom/intercom-cordova (0s/0f)](https://github.com/intercom/intercom-cordova) : Cordova plugin for Intercom
+12. [erikdoe/ocmock (0s/0f)](https://github.com/erikdoe/ocmock) : Mock objects for Objective-C
+13. [segmentio/analytics-ios (0s/0f)](https://github.com/segmentio/analytics-ios) : The hassle-free way to integrate analytics into any iOS application.
+14. [aliyun/aliyun-oss-ios-sdk (0s/0f)](https://github.com/aliyun/aliyun-oss-ios-sdk) : iOS SDK for aliyun object storage service
+15. [mixpanel/mixpanel-iphone (0s/0f)](https://github.com/mixpanel/mixpanel-iphone) : Official iOS (Objective-C) Tracking Library for Mixpanel Analytics
+16. [ccgus/fmdb (0s/0f)](https://github.com/ccgus/fmdb) : A Cocoa / Objective-C wrapper around SQLite
+17. [darlinghq/darling (0s/0f)](https://github.com/darlinghq/darling) : Darwin/macOS emulation layer for Linux
+
+#### Kotlin
+1. [rainxchzed/Github-Store (0s/0f)](https://github.com/rainxchzed/Github-Store) : A free, open-source app store for GitHub releases — browse, discover, and install apps with one click. Powered by Kotlin and Compose Multiplatform for Android & Desktop (Linux, MacOS, Windows).
+2. [mihonapp/mihon (0s/0f)](https://github.com/mihonapp/mihon) : Free and open source manga reader for Android
+3. [RikkaApps/Shizuku (0s/0f)](https://github.com/RikkaApps/Shizuku) : Using system APIs directly with adb/root privileges from normal apps through a Java process started with app_process.
+4. [recloudstream/cloudstream (0s/0f)](https://github.com/recloudstream/cloudstream) : Android app for streaming and downloading media.
+5. [theovilardo/PixelPlayer (0s/0f)](https://github.com/theovilardo/PixelPlayer) : privacy-first Android music player built with Material 3 Expressive. Play offline, sync lyrics, fine-tune with equalizer presets, and cast to your devices.
+6. [kavishdevar/librepods (0s/0f)](https://github.com/kavishdevar/librepods) : AirPods liberated from Apple's ecosystem.
+7. [sameerasw/essentials (0s/0f)](https://github.com/sameerasw/essentials) : Essential tools and mods for Android nerds
+8. [ZalithLauncher/ZalithLauncher2 (0s/0f)](https://github.com/ZalithLauncher/ZalithLauncher2) : A Minecraft: Java Edition Launcher for Android
+9. [tiann/KernelSU (0s/0f)](https://github.com/tiann/KernelSU) : A Kernel based root solution for Android
+10. [wxxsfxyzm/InstallerX-Revived (0s/0f)](https://github.com/wxxsfxyzm/InstallerX-Revived) : More Expressive InstallerX !
+11. [open-ani/animeko (0s/0f)](https://github.com/open-ani/animeko) : 集找番、追番、看番的一站式弹幕追番平台，云收藏同步 (Bangumi)，离线缓存，BitTorrent，弹幕云过滤。100% Kotlin/Compose Multiplatform
+12. [bmax121/APatch (0s/0f)](https://github.com/bmax121/APatch) : The patching of Android kernel and Android system
+13. [KernelSU-Next/KernelSU-Next (0s/0f)](https://github.com/KernelSU-Next/KernelSU-Next) : An advanced Kernel based root solution for Android
+14. [TeamAmaze/AmazeFileManager (0s/0f)](https://github.com/TeamAmaze/AmazeFileManager) : Material design file manager for Android
+15. [android/compose-samples (0s/0f)](https://github.com/android/compose-samples) : Official Jetpack Compose samples.
+16. [signalapp/Signal-Android (0s/0f)](https://github.com/signalapp/Signal-Android) : A private messenger for Android.
+17. [keiyoushi/extensions-source (0s/0f)](https://github.com/keiyoushi/extensions-source) : Source code of extensions in https://github.com/keiyoushi/extensions
+
+#### Jupyter-Notebook
+1. [anthropics/courses (0s/0f)](https://github.com/anthropics/courses) : Anthropic's educational courses
+2. [anthropics/prompt-eng-interactive-tutorial (0s/0f)](https://github.com/anthropics/prompt-eng-interactive-tutorial) : Anthropic's Interactive Prompt Engineering Tutorial
+3. [anthropics/claude-cookbooks (0s/0f)](https://github.com/anthropics/claude-cookbooks) : A collection of notebooks/recipes showcasing some fun and effective ways of using Claude.
+4. [facebookresearch/audiocraft (0s/0f)](https://github.com/facebookresearch/audiocraft) : Audiocraft is a library for audio processing and generation with deep learning. It features the state-of-the-art EnCodec audio compressor / tokenizer, along with MusicGen, a simple and controllable music generation LM with textual and melodic conditioning.
+5. [karpathy/micrograd (0s/0f)](https://github.com/karpathy/micrograd) : A tiny scalar-valued autograd engine and a neural net library on top of it with PyTorch-like API
+6. [QwenLM/Qwen3-VL (0s/0f)](https://github.com/QwenLM/Qwen3-VL) : Qwen3-VL is the multimodal large language model series developed by Qwen team, Alibaba Cloud.
+7. [datawhalechina/happy-llm (0s/0f)](https://github.com/datawhalechina/happy-llm) : 📚 从零开始的大语言模型原理与实践教程
+8. [WongKinYiu/yolov7 (0s/0f)](https://github.com/WongKinYiu/yolov7) : Implementation of paper - YOLOv7: Trainable bag-of-freebies sets new state-of-the-art for real-time object detectors
+9. [GoogleCloudPlatform/generative-ai (0s/0f)](https://github.com/GoogleCloudPlatform/generative-ai) : Sample code and notebooks for Generative AI on Google Cloud, with Gemini on Vertex AI
+10. [fastai/fastbook (0s/0f)](https://github.com/fastai/fastbook) : The fastai book, published as Jupyter Notebooks
+11. [NirDiamant/agents-towards-production (0s/0f)](https://github.com/NirDiamant/agents-towards-production) : This repository delivers end-to-end, code-first tutorials covering every layer of production-grade GenAI agents, guiding you from spark to scale with proven patterns and reusable blueprints for real-world launches.
+12. [crewAIInc/crewAI-examples (0s/0f)](https://github.com/crewAIInc/crewAI-examples) : A collection of examples that show how to use CrewAI framework to automate workflows.
+
+#### JavaScript
+1. [Wei-Shaw/claude-relay-service (0s/0f)](https://github.com/Wei-Shaw/claude-relay-service) : CRS-自建Claude Code镜像，一站式开源中转服务，让 Claude、OpenAI、Gemini、Droid 订阅统一接入，支持拼车共享，更高效分摊成本，原生工具无缝使用。
+2. [xinnan-tech/xiaozhi-esp32-server (0s/0f)](https://github.com/xinnan-tech/xiaozhi-esp32-server) : 本项目为xiaozhi-esp32提供后端服务，帮助您快速搭建ESP32设备控制服务器。Backend service for xiaozhi-esp32, helps you quickly build an ESP32 device control server.
+3. [dataease/SQLBot (0s/0f)](https://github.com/dataease/SQLBot) : 🔥 基于大模型和 RAG 的智能问数系统，对话式数据分析神器。Text-to-SQL Generation via LLMs using RAG.
+4. [lioensky/VCPToolBox (0s/0f)](https://github.com/lioensky/VCPToolBox) : 一个全新的，强大的AI-API-工具交互范式AGI社群系统。独立多Agent封装，非线性超异步工作流，交叉记忆网络，六大插件协议，完整Websocket和WebDav功能，支持分布式部署和算力均衡！
+5. [justlovemaki/AIClient-2-API (0s/0f)](https://github.com/justlovemaki/AIClient-2-API) : Simulates Gemini CLI, Antigravity, Qwen Code, and Kiro client requests, compatible with the OpenAI API. It supports thousands of Gemini model requests per day and offers free use of the built-in Claude model in Kiro. Easily connect to any client via the API, making AI development more efficient!
+6. [vercel-labs/agent-skills (0s/0f)](https://github.com/vercel-labs/agent-skills) : Vercel's official collection of agent skills
+7. [liyupi/ai-guide (0s/0f)](https://github.com/liyupi/ai-guide) : 程序员鱼皮的 AI 资源大全 + Vibe Coding 零基础教程，分享大模型选择指南（DeepSeek / GPT / Gemini / Claude）、最新 AI 资讯、Prompt 提示词大全、AI 知识百科（RAG / MCP / A2A）、AI 编程教程、AI 工具用法（Cursor / Claude Code / OpenClaw / TRAE / Lovable / Agent Skills）、AI 开发框架教程（Spring AI / LangChain）、AI 产品变现指南，帮你快速掌握 AI 技术，走在时代前沿。本项目为开源文档版本，已升级为鱼皮 AI 导航网站
+8. [reactjs/react.dev (0s/0f)](https://github.com/reactjs/react.dev) : The React documentation website
+9. [gorhill/uBlock (0s/0f)](https://github.com/gorhill/uBlock) : uBlock Origin - An efficient blocker for Chromium and Firefox. Fast and lean.
+
+#### TypeScript
+1. [moeru-ai/airi (0s/0f)](https://github.com/moeru-ai/airi) : 💖🧸 Self hosted, you-owned Grok Companion, a container of souls of waifu, cyber livings to bring them into our worlds, wishing to achieve Neuro-sama's altitude. Capable of realtime voice chat, Minecraft, Factorio playing. Web / macOS / Windows supported.
+2. [ruvnet/ruflo (0s/0f)](https://github.com/ruvnet/ruflo) : 🌊 The leading agent orchestration platform for Claude. Deploy intelligent multi-agent swarms, coordinate autonomous workflows, and build conversational AI systems. Features enterprise-grade architecture, distributed swarm intelligence, RAG integration, and native Claude Code / Codex Integration
+3. [superset-sh/superset (0s/0f)](https://github.com/superset-sh/superset) : IDE for the AI Agents Era - Run an army of Claude Code, Codex, etc. on your machine
+4. [openclaw/openclaw (0s/0f)](https://github.com/openclaw/openclaw) : Your own personal AI assistant. Any OS. Any Platform. The lobster way. 🦞
+5. [shareAI-lab/learn-claude-code (0s/0f)](https://github.com/shareAI-lab/learn-claude-code) : Bash is all you need - A nano Claude Code–like agent, built from 0 to 1
+6. [farion1231/cc-switch (0s/0f)](https://github.com/farion1231/cc-switch) : A cross-platform desktop All-in-One assistant tool for Claude Code, Codex, OpenCode & Gemini CLI.
+7. [hcengineering/platform (0s/0f)](https://github.com/hcengineering/platform) : Huly — All-in-One Project Management Platform (alternative to Linear, Jira, Slack, Notion, Motion)
+8. [YishenTu/claudian (0s/0f)](https://github.com/YishenTu/claudian) : An Obsidian plugin that embeds Claude Code as an AI collaborator in your vault
+9. [iOfficeAI/AionUi (0s/0f)](https://github.com/iOfficeAI/AionUi) : Free, local, open-source 24/7 Cowork app and OpenClaw for Gemini CLI, Claude Code, Codex, OpenCode, Qwen Code, Goose CLI, Auggie, and more | 🌟 Star if you like it!
+10. [CherryHQ/cherry-studio (0s/0f)](https://github.com/CherryHQ/cherry-studio) : AI productivity studio with smart chat, autonomous agents, and 300+ assistants. Unified access to frontier LLMs
+11. [mnfst/manifest (0s/0f)](https://github.com/mnfst/manifest) : Smart LLM routing for OpenClaw. Cut Costs up to 70%
+12. [lobehub/lobehub (0s/0f)](https://github.com/lobehub/lobehub) : The ultimate space for work and life — to find, build, and collaborate with agent teammates that grow with you. We are taking agent harness to the next level — enabling multi-agent collaboration, effortless agent team design, and introducing agents as the unit of work interaction.
+
+#### CSS
+1. [flick9000/winscript (0s/0f)](https://github.com/flick9000/winscript) : Open-source tool to build your Windows script from scratch. It includes debloat, privacy, performance & app installing scripts.
+2. [google/google-api-javascript-client (0s/0f)](https://github.com/google/google-api-javascript-client) : Google APIs Client Library for browser JavaScript, aka gapi.
+3. [spicetify/spicetify-themes (0s/0f)](https://github.com/spicetify/spicetify-themes) : A community-driven collection of themes for customizing Spotify through Spicetify - https://github.com/spicetify/cli
+4. [alex-shpak/hugo-book (0s/0f)](https://github.com/alex-shpak/hugo-book) : Hugo documentation theme as simple as plain book
+5. [ColorlibHQ/AdminLTE (0s/0f)](https://github.com/ColorlibHQ/AdminLTE) : AdminLTE - Free admin dashboard template based on Bootstrap 5
+6. [animate-css/animate.css (0s/0f)](https://github.com/animate-css/animate.css) : 🍿 A cross-browser library of CSS animations. As easy to use as an easy thing.
+7. [AnswerDotAI/fasthtml-example (0s/0f)](https://github.com/AnswerDotAI/fasthtml-example) : Example fasthtml applications demonstrating a range of web programming techniques
+8. [sumruler/typora-theme-phycat (0s/0f)](https://github.com/sumruler/typora-theme-phycat) : 一款精心打磨过的多色多功能Typora主题
+9. [AvengeMedia/dms-plugin-registry (0s/0f)](https://github.com/AvengeMedia/dms-plugin-registry) : Official and Third Party Plugins & Themes for DankMaterialShell
+10. [opera-gaming/gxmods (0s/0f)](https://github.com/opera-gaming/gxmods) : Documentation for GX mods
+11. [WebStackPage/WebStackPage.github.io (0s/0f)](https://github.com/WebStackPage/WebStackPage.github.io) : ❤️静态响应式网址导航网站 - webstack.cc
+
+#### Vue
+1. [pure-admin/vue-pure-admin (0s/0f)](https://github.com/pure-admin/vue-pure-admin) : 全面ESM+Vue3+Vite+Element-Plus+TypeScript编写的一款后台管理系统（兼容移动端）
+2. [vbenjs/vue-vben-admin (0s/0f)](https://github.com/vbenjs/vue-vben-admin) : A modern vue admin panel built with Vue3, Shadcn UI, Vite, TypeScript, and Monorepo. It's fast!
+3. [CorentinTh/it-tools (0s/0f)](https://github.com/CorentinTh/it-tools) : Collection of handy online tools for developers, with great UX.
+4. [dreamhunter2333/cloudflare_temp_email (0s/0f)](https://github.com/dreamhunter2333/cloudflare_temp_email) : CloudFlare free temp domain email 免费收发 临时域名邮箱 支持附件 IMAP SMTP TelegramBot
+5. [unovue/reka-ui (0s/0f)](https://github.com/unovue/reka-ui) : An open-source UI component library for building high-quality, accessible design systems and web apps for Vue. Previously Radix Vue
+6. [Daymychen/art-design-pro (0s/0f)](https://github.com/Daymychen/art-design-pro) : A Vue 3 admin dashboard template using Vite + TypeScript + Element Plus | vue3 admin | vue-admin — focused on user experience and visual design.
+7. [pipipi-pikachu/PPTist (0s/0f)](https://github.com/pipipi-pikachu/PPTist) : PowerPoint-ist（/'pauəpɔintist/）, An online presentation application that replicates most of the commonly used features of MS PowerPoint, allowing for the editing and presentation of PPT online. Support AIPPT.
+8. [doocs/md (0s/0f)](https://github.com/doocs/md) : ✍ WeChat Markdown Editor | 一款高度简洁的微信 Markdown 编辑器：支持 Markdown 语法、自定义主题样式、内容管理、多图床、AI 助手等特性
+9. [PanJiaChen/vue-element-admin (0s/0f)](https://github.com/PanJiaChen/vue-element-admin) : 🎉 A magical vue admin https://panjiachen.github.io/vue-element-admin
+10. [Gzh0821/pvzg_site (0s/0f)](https://github.com/Gzh0821/pvzg_site) : PvZ2 Gardendless Official Website | A rewritten Plants vs Zombies 2 PC port
+11. [MetaCubeX/metacubexd (0s/0f)](https://github.com/MetaCubeX/metacubexd) : Mihomo Dashboard, The Official One, XD
+12. [frappe/crm (0s/0f)](https://github.com/frappe/crm) : Fully featured, open source CRM
+13. [RikkaApps/websites (0s/0f)](https://github.com/RikkaApps/websites) : Websites for Rikka apps.
+14. [yuhonas/free-exercise-db (0s/0f)](https://github.com/yuhonas/free-exercise-db) : Open Public Domain Exercise Dataset in JSON format, over 800 exercises with a browsable public searchable frontend
+15. [BewlyBewly/BewlyBewly (0s/0f)](https://github.com/BewlyBewly/BewlyBewly) : Just make a few small changes to your Bilibili homepage. (English | 简体中文 | 正體中文 | 廣東話)
+16. [tiny-craft/tiny-rdm (0s/0f)](https://github.com/tiny-craft/tiny-rdm) : Tiny RDM (Tiny Redis Desktop Manager) - A modern, colorful, super lightweight Redis GUI client for Mac, Windows, and Linux. It also provides a web version that can be deployed via Docker.
+17. [AutomaApp/automa (0s/0f)](https://github.com/AutomaApp/automa) : A browser extension for automating your browser by connecting blocks
+18. [xiaoluoboding/vue-sonner (0s/0f)](https://github.com/xiaoluoboding/vue-sonner) : 🔔 An opinionated toast component for Vue & Nuxt.
+19. [vueComponent/ant-design-vue (0s/0f)](https://github.com/vueComponent/ant-design-vue) : 🌈 An enterprise-class UI components based on Ant Design and Vue. 🐜
+
+#### HTML
+1. [f/prompts.chat (0s/0f)](https://github.com/f/prompts.chat) : f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.
+2. [ossu/computer-science (0s/0f)](https://github.com/ossu/computer-science) : 🎓 Path to a free self-taught education in Computer Science!
+3. [tpn/pdfs (0s/0f)](https://github.com/tpn/pdfs) : Technically-oriented PDF Collection (Papers, Specs, Decks, Manuals, etc)
+4. [serpapi/awesome-seo-tools (0s/0f)](https://github.com/serpapi/awesome-seo-tools) : Curated list of awesome SEO tools
+5. [MHSanaei/3x-ui (0s/0f)](https://github.com/MHSanaei/3x-ui) : Xray panel supporting multi-protocol multi-user expire day & traffic & IP limit (Vmess, Vless, Trojan, ShadowSocks, Wireguard, Tunnel, Mixed, HTTP, Tun)
+6. [D-Ogi/WatermarkRemover-AI (0s/0f)](https://github.com/D-Ogi/WatermarkRemover-AI) : AI-Powered Watermark Remover using Florence-2 and LaMA: Remove watermarks from images and videos, including AI-generated content from Sora, Runway, and others. Features a modern PyWebview GUI.
+7. [meshery/meshery (0s/0f)](https://github.com/meshery/meshery) : Meshery, the cloud native manager
+8. [vernesong/OpenClash (0s/0f)](https://github.com/vernesong/OpenClash) : A Clash Client For OpenWrt
+9. [web-platform-tests/wpt (0s/0f)](https://github.com/web-platform-tests/wpt) : Test suites for Web platform specs — including WHATWG, W3C, and others
+10. [home-assistant/home-assistant.io (0s/0f)](https://github.com/home-assistant/home-assistant.io) : 📘 Home Assistant User documentation
+11. [DigitalPlatDev/FreeDomain (0s/0f)](https://github.com/DigitalPlatDev/FreeDomain) : DigitalPlat FreeDomain: Free Domain For Everyone
+12. [adityatelange/hugo-PaperMod (0s/0f)](https://github.com/adityatelange/hugo-PaperMod) : A fast, clean, responsive Hugo theme.
+
+#### TeX
+1. [billryan/resume (0s/0f)](https://github.com/billryan/resume) : An elegant \LaTeX\ résumé template. 大陆镜像 https://gods.coding.net/p/resume/git
+2. [lervag/vimtex (0s/0f)](https://github.com/lervag/vimtex) : VimTeX: A modern Vim and neovim filetype plugin for LaTeX files.
+3. [tuhdo/os01 (0s/0f)](https://github.com/tuhdo/os01) : Bootstrap yourself to write an OS from scratch. A book for self-learner.
+4. [riscv/riscv-isa-manual (0s/0f)](https://github.com/riscv/riscv-isa-manual) : RISC-V Instruction Set Manual
+5. [fylimas/nsfc (0s/0f)](https://github.com/fylimas/nsfc) : nsfc - 国家自然科学基金项目LaTeX模版(面地青CBA)
+6. [BetterCrypto/Applied-Crypto-Hardening (0s/0f)](https://github.com/BetterCrypto/Applied-Crypto-Hardening) : Best Current Practices regarding secure online communication and configuration of services using cryptography.
+7. [HarisIqbal88/PlotNeuralNet (0s/0f)](https://github.com/HarisIqbal88/PlotNeuralNet) : Latex code for making neural networks diagrams
+8. [google-deepmind/superhuman (0s/0f)](https://github.com/google-deepmind/superhuman) : 
+9. [libretro/docs (0s/0f)](https://github.com/libretro/docs) : This is a repo of the RetroArch official document page.
+
+#### Markdown
+1. [ethereum/ethereum-org-website (0s/0f)](https://github.com/ethereum/ethereum-org-website) : Ethereum.org is a primary online resource for the Ethereum community.
+2. [tldr-pages/tldr (0s/0f)](https://github.com/tldr-pages/tldr) : 📚 Collaborative cheatsheets for console commands
+3. [MicrosoftDocs/azure-docs (0s/0f)](https://github.com/MicrosoftDocs/azure-docs) : Open source documentation of Microsoft Azure
+4. [mdn/translated-content (0s/0f)](https://github.com/mdn/translated-content) : 7 community-maintained translations of MDN Web Docs in ES, FR, JA, KO, PT-BR, RU, and ZH, to learn and contribute in your native language.
+5. [docker/docs (0s/0f)](https://github.com/docker/docs) : Source repo for Docker's Documentation
+6. [Evavic44/portfolio-ideas (0s/0f)](https://github.com/Evavic44/portfolio-ideas) : A curation of awesome portfolio website ideas for developers and designers to draw inspiration from. Raise a pull request to add more. 💜
+7. [OAI/OpenAPI-Specification (0s/0f)](https://github.com/OAI/OpenAPI-Specification) : The OpenAPI Specification Repository
+8. [alexandresanlim/Badges4-README.md-Profile (0s/0f)](https://github.com/alexandresanlim/Badges4-README.md-Profile) : Improve your README.md profile with these amazing badges.
+9. [L33Z22L11/blog-v3 (0s/0f)](https://github.com/L33Z22L11/blog-v3) : My blog, powered by Nuxt 4 & Nuxt Content v3. 纸鹿摸鱼处，分享技术与生活。
+10. [rust-lang/rfcs (0s/0f)](https://github.com/rust-lang/rfcs) : RFCs for changes to Rust
+11. [microsoft/vscode-docs (0s/0f)](https://github.com/microsoft/vscode-docs) : Public documentation for Visual Studio Code
+12. [privacyguides/privacyguides.org (0s/0f)](https://github.com/privacyguides/privacyguides.org) : Protect your data against global mass surveillance programs.
+13. [adr/madr (0s/0f)](https://github.com/adr/madr) : Markdown Architectural Decision Records
+14. [codecrafters-io/build-your-own-x (0s/0f)](https://github.com/codecrafters-io/build-your-own-x) : Master programming by recreating your favorite technologies from scratch.
+15. [mdn/content (0s/0f)](https://github.com/mdn/content) : The official source for MDN Web Docs content. Home to over 14,000 pages of documentation about HTML, CSS, JS, HTTP, Web APIs, and more.
+16. [adambard/learnxinyminutes-docs (0s/0f)](https://github.com/adambard/learnxinyminutes-docs) : Code documentation written as code! How novel and totally my idea!
+17. [TRaSH-Guides/Guides (0s/0f)](https://github.com/TRaSH-Guides/Guides) : TRaSH-Guides is a comprehensive collection of guides for Radarr, Sonarr, and related media management applications.
